@@ -102,6 +102,8 @@ const keysToVerify = [
   "hide_buttons_bar",
   "hide_channel",
   "hide_description",
+  "show_copy_transcript_button",
+  "transcript_with_timestamps",
   "hide_top_header",
   "hide_notifications",
   "hide_search_bar",
@@ -196,6 +198,34 @@ assert(
 assert(
   contentCssContent.includes('[data-playlist-view="list"]'),
   "CSS contains playlist list selector",
+);
+assert(
+  contentCssContent.includes('.unhook-transcript-container'),
+  "CSS contains transcript container selector",
+);
+assert(
+  contentCssContent.includes('.unhook-transcript-btn-group'),
+  "CSS contains transcript button group selector",
+);
+assert(
+  contentCssContent.includes('.unhook-toast-notification'),
+  "CSS contains transcript toast notification selector",
+);
+assert(
+  contentJsContent.includes('updateCopyTranscriptButton'),
+  "Content JS contains updateCopyTranscriptButton",
+);
+assert(
+  contentJsContent.includes('extractVideoTranscript'),
+  "Content JS contains extractVideoTranscript",
+);
+assert(
+  contentJsContent.includes('copyToClipboard'),
+  "Content JS contains copyToClipboard",
+);
+assert(
+  contentJsContent.includes('formatTranscript'),
+  "Content JS contains formatTranscript",
 );
 
 console.log("\n--- 4. Code Syntax Validation ---");

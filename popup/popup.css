@@ -250,7 +250,7 @@ body.disabled .options-container {
   transition:
     max-height 0.22s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.2s ease;
-  max-height: 350px;
+  max-height: 500px;
   opacity: 1;
 }
 
@@ -266,6 +266,10 @@ body.disabled .options-container {
 .sub-row {
   padding: 5px 16px 5px 4px;
   gap: 10px;
+}
+
+.sub-row-nested {
+  padding-left: 20px;
 }
 
 .sub-row .option-label {

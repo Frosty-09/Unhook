@@ -29,6 +29,8 @@ const DEFAULT_SETTINGS = {
   hide_buttons_bar: false,
   hide_channel: false,
   hide_description: false,
+  show_copy_transcript_button: true,
+  transcript_with_timestamps: true,
   group_video_info_collapsed: true,
   hide_top_header: false,
   hide_notifications: true,

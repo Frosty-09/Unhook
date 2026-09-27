@@ -43,6 +43,10 @@ A lightweight, distraction-free Chrome extension (Manifest V3) that gives you co
 
 ### ℹ️ 5. Video Metadata & Top Header
 
+- **Copy Video Transcript**: One-click native button placed right under the video to quickly copy full video transcriptions to clipboard.
+  - _Format toggle dropdown: Choose between "With Timestamps" (`0:01 Text`) or "Plain Text Only"._
+  - _Non-intrusive feedback toast and smooth checkmark state upon copying._
+  - _Works seamlessly even when native transcript panels are hidden._
 - **Hide Video Info**: Hides title metadata, description, buttons, and owner details.
 - **Hide Video Buttons Bar**: Hides Like, Dislike, Share, Clip, Thanks, and Download buttons.
 - **Hide Channel**: Removes channel avatar, name, and Subscribe button.

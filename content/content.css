@@ -1498,3 +1498,228 @@ html[data-unhook-enabled="true"][data-disable-annotations="true"]
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* --------------------------------------------------------------------------
+   17. COPY TRANSCRIPT BUTTON & IN-PAGE UI
+   -------------------------------------------------------------------------- */
+html[data-unhook-enabled="false"] #unhook-transcript-container,
+html[data-show-copy-transcript="false"] #unhook-transcript-container {
+  display: none !important;
+}
+
+.unhook-transcript-container {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  vertical-align: middle;
+  margin-right: 8px;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+  z-index: 10;
+}
+
+.unhook-transcript-btn-group {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 18px;
+  background-color: var(--yt-spec-badge-chip-background, rgba(255, 255, 255, 0.1));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+  overflow: hidden;
+}
+
+html:not([dark]) .unhook-transcript-btn-group,
+html[light] .unhook-transcript-btn-group {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.unhook-transcript-btn-group:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+html:not([dark]) .unhook-transcript-btn-group:hover,
+html[light] .unhook-transcript-btn-group:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.unhook-transcript-main-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 12px 0 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.unhook-transcript-main-btn svg {
+  flex-shrink: 0;
+}
+
+.unhook-transcript-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 26px;
+  padding: 0 8px 0 2px;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease;
+}
+
+html:not([dark]) .unhook-transcript-dropdown-btn,
+html[light] .unhook-transcript-dropdown-btn {
+  border-left-color: rgba(0, 0, 0, 0.1);
+}
+
+.unhook-transcript-dropdown-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html:not([dark]) .unhook-transcript-dropdown-btn:hover,
+html[light] .unhook-transcript-dropdown-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Status States */
+.unhook-transcript-btn-group.loading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.unhook-transcript-btn-group.success {
+  background-color: rgba(46, 160, 67, 0.25) !important;
+  border-color: #2ea043 !important;
+  color: #3fb950 !important;
+}
+
+.unhook-transcript-btn-group.error {
+  background-color: rgba(248, 81, 73, 0.25) !important;
+  border-color: #f85149 !important;
+  color: #f85149 !important;
+}
+
+/* Spinner */
+.unhook-transcript-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: unhook-spin 0.8s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes unhook-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dropdown Menu */
+.unhook-transcript-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 220px;
+  background-color: #282828;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  padding: 6px 0;
+  z-index: 10000;
+  display: none;
+}
+
+html:not([dark]) .unhook-transcript-menu,
+html[light] .unhook-transcript-menu {
+  background-color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.unhook-transcript-menu.show {
+  display: block;
+}
+
+.unhook-transcript-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: #f1f1f1;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+html:not([dark]) .unhook-transcript-menu-item,
+html[light] .unhook-transcript-menu-item {
+  color: #0f0f0f;
+}
+
+.unhook-transcript-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+html:not([dark]) .unhook-transcript-menu-item:hover,
+html[light] .unhook-transcript-menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.unhook-transcript-menu-check {
+  display: inline-block;
+  width: 14px;
+  font-weight: bold;
+  color: #3ea6ff;
+  text-align: center;
+}
+
+/* Toast Notification */
+.unhook-toast-notification {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background-color: #1f1f1f;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.unhook-toast-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
